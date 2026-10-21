@@ -24,17 +24,7 @@
     </header>
     <!-- メイン領域：紹介文・完成プレビュー・編集パネル -->
     <main>
-      <div class="intro">
-        <small class="intro-tagline">
-          YOUR MUSIC, YOUR CARD.
-        </small>
-        <h2>
-          好きな曲で、自分だけの1枚を。
-        </h2>
-        <p>
-          画像を飾って、名前と25曲を入力。プレビューを見ながら仕上げよう。
-        </p>
-      </div>
+
       <div class="layout">
         <div class="panel preview">
           <div class="bar">
@@ -228,9 +218,37 @@
         </div>
       </div>
     </main>
+
+<!-- 編集画面の下に表示するイベント案内 -->
+<section class="event-info" aria-labelledby="event-title">
+  <h2 id="event-title">イベント情報</h2>
+
+  <p class="event-description">
+    画像をクリックすると大きく表示できます。
+  </p>
+
+  <!-- 元画像を別タブで開く -->
+  <a
+    class="poster-link"
+    href="メインポスター.jpg"
+    target="_blank"
+    rel="noopener"
+    aria-label="第8回 色カラのポスターを別タブで拡大表示"
+  >
+    <img
+      class="event-poster"
+      src="メインポスター.jpg"
+      alt="第8回 色カラのイベントポスター"
+      width="1080"
+      height="1350"
+      loading="lazy"
+    >
+  </a>
+</section>
+
     <!-- ページ末尾 -->
     <footer>
-      色カラ BINGO STUDIO · あなただけのセットリストを。
+      色カラ BINGO STUDIO 
     </footer>
     <!-- 画像配置・文字描画・保存などの処理を読み込みます。 -->
     <script src="app.js">
