@@ -1,0 +1,254 @@
+/* ページ全体の配色・余白・レイアウト・入力部品のデザイン */
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:#0c1020;
+  color:#f5f4fb;
+  font:14px system-ui,sans-serif;
+}
+
+header {
+  padding:22px 5%;
+  border-bottom:1px solid #303449;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+h1 {
+  font-size:20px;
+  margin:0;
+}
+
+header small {
+  color:#aba9c4;
+}
+
+.badge {
+  background:#292342;
+  color:#e0bbff;
+  padding:7px 12px;
+  border-radius:20px;
+}
+
+main {
+  max-width:1500px;
+  margin:auto;
+  padding:30px 4%;
+}
+
+.intro {
+  margin-bottom:24px;
+}
+
+.intro h2 {
+  font-size:29px;
+  margin:8px 0;
+}
+
+.intro p,.hint {
+  color:#aeb2ca;
+  line-height:1.8;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);
+  gap:24px;
+  align-items:start;
+}
+
+.panel {
+  background:#161b2d;
+  border:1px solid #30364c;
+  border-radius:18px;
+  padding:22px;
+}
+
+.preview {
+  position:sticky;
+  top:20px;
+}
+
+.bar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.bar h3 {
+  margin:0;
+  font-size:15px;
+}
+
+.live {
+  font-size:12px;
+  color:#8fe1c0;
+}
+
+canvas {
+  display:block;
+  width:100%;
+  border-radius:8px;
+  touch-action:none;
+  background:#080b18;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+button,.upload {
+  background:#2a3048;
+  color:white;
+  border:1px solid #414964;
+  border-radius:9px;
+  padding:10px 14px;
+  cursor:pointer;
+  font:inherit;
+}
+
+.primary {
+  background:#ad70f2;
+  border-color:#ad70f2;
+  color:#140b25;
+  font-weight:700;
+}
+
+button:hover,.upload:hover {
+  filter:brightness(1.13);
+}
+
+label {
+  display:block;
+  font-size:13px;
+  color:#c8cbdd;
+  margin:12px 0 6px;
+}
+
+input,textarea,select {
+  background:#0e1324;
+  border:1px solid #3a425d;
+  color:white;
+  border-radius:7px;
+  padding:9px;
+  font:inherit;
+  width:100%;
+}
+
+textarea {
+  resize:vertical;
+  min-height:62px;
+}
+
+input[type=color] {
+  padding:3px;
+  height:36px;
+}
+
+input[type=range] {
+  padding:0;
+}
+
+.row {
+  display:flex;
+  gap:8px;
+}
+
+.row>* {
+  flex:1;
+  min-width:0;
+}
+
+section+section {
+  border-top:1px solid #30364c;
+  margin-top:24px;
+  padding-top:12px;
+}
+
+h3 {
+  font-size:17px;
+}
+
+#layers button {
+  margin:4px 4px 0 0;
+  font-size:12px;
+}
+
+.active {
+  border-color:#cb91ff!important;
+  background:#493462!important;
+}
+
+.songgrid {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+}
+
+.songgrid button {
+  padding:9px 0;
+}
+
+.help {
+  font-size:12px;
+  color:#aeb2ca;
+  line-height:1.8;
+}
+
+#status {
+  color:#96e5c0;
+  min-height:20px;
+  font-size:12px;
+}
+
+details {
+  margin-top:15px;
+}
+
+summary {
+  cursor:pointer;
+  color:#bdb7d5;
+}
+
+footer {
+  text-align:center;
+  color:#777f9d;
+  margin:24px;
+  font-size:12px;
+}
+
+@media(max-width:900px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .preview {
+    position:static;
+  }
+
+  header small {
+    display:none;
+  }
+
+  main {
+    padding:20px 4%;
+  }
+
+  .intro h2 {
+    font-size:24px;
+  }
+
+}
+
+/* HTMLから分離した個別部品の見た目 */
+.intro-tagline { color: #c193f8; }
+.upload-inline { margin: 0; }
+.upload-add { display: inline-block; margin: 0; }
