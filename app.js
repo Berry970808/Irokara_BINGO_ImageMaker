@@ -132,6 +132,54 @@ for(let i=0; i<25; i++) {
   $('songs').append(b)
 }
 
+/* 追加機能：曲名の重複チェック
+ * 表記を統一して比較するだけで、入力した文字自体は変更しません。
+ * 同名異曲は「曲名/歌手名」で区別します。 */
+function normalizeSongName(text) {
+  return text.normalize('NFKC').toLowerCase()
+    .replace(/\s+/g, '').trim();
+}
+
+function checkDuplicateSongs() {
+  const names = state.songs.map(s => normalizeSongName(s.text));
+  const errors = new Set(), warnings = new Set();
+  for (let i = 0; i < names.length; i++) {
+    if (!names[i]) continue;
+    for (let k = i + 1; k < names.length; k++) {
+      if (!names[k]) continue;
+      if (names[i] === names[k]) {
+        errors.add(i); errors.add(k);
+      } else {
+        const [a, ...aa] = names[i].split('/');
+        const [b, ...bb] = names[k].split('/');
+        if (a && a === b && (!aa.join('/') || !bb.join('/'))) {
+          warnings.add(i); warnings.add(k);
+        }
+      }
+    }
+  }
+  const numbers = set => [...set].sort((a,b)=>a-b).map(i=>i+1).join('、');
+  [...$('songs').children].forEach((button, i) => {
+    button.classList.toggle('song-duplicate', errors.has(i));
+    button.classList.toggle('song-warning', !errors.has(i) && warnings.has(i));
+    button.setAttribute('aria-label', `${i+1}マス目${errors.has(i)?'：曲名重複':warnings.has(i)?'：歌手名要確認':''}`);
+  });
+  $('songText').classList.toggle('song-duplicate', errors.has(selected));
+  $('songText').classList.toggle('song-warning', !errors.has(selected) && warnings.has(selected));
+  $('songText').setAttribute('aria-invalid', String(errors.has(selected)));
+  const messages = [];
+  if (errors.size) messages.push(`マス ${numbers(errors)}：同じ曲名が入力されています。`);
+  if (warnings.size) messages.push(`マス ${numbers(warnings)}：同名異曲の場合は歌手名を記入してください。`);
+  const notice = $('duplicateError');
+  notice.textContent = messages.join(' ');
+  notice.hidden = !messages.length;
+  notice.classList.toggle('warning-only', !errors.size);
+  $('download').disabled = errors.size > 0;
+  $('duplicateSaveNotice').hidden = !errors.size;
+  $('duplicateSaveNotice').textContent = errors.size ? '曲名の重複を修正するとPNG画像を保存できます。' : '';
+  return errors.size === 0;
+}
+
 /* 11. 選択中の曲を編集欄に表示
  * 入力済みのマスを色で示し、選択中の文字スタイルを各入力欄へ反映します。 */
 function syncSong() {
@@ -143,14 +191,16 @@ function syncSong() {
   $('songText').value=s.text;
   $('songColor').value=s.color;
   $('songFont').value=s.font;
-  $('songSize').value=s.size
+  $('songSize').value=s.size;
+  checkDuplicateSongs();
 }
 
 /* 12. 曲名・文字色・フォント・文字サイズの変更イベント */
 for(const [id, key]of [['songText', 'text'], ['songColor', 'color'], ['songFont', 'font'], ['songSize', 'size']])$(id).oninput=()=> {
   state.songs[selected][key]=$(id).value;
   draw();
-  [...$('songs').children][selected].style.color=state.songs[selected].text?'#b6f4d9': ''
+  [...$('songs').children][selected].style.color=state.songs[selected].text?'#b6f4d9': '';
+  checkDuplicateSongs();
 };
 
 /* 13. 選択中の文字スタイルを全25マスへコピー
@@ -303,7 +353,9 @@ function download(blob, name) {
 /* 27. PNG画像を保存
  * フォントの準備を待ち、canvasをPNG形式のBlobへ変換します。 */
 $('download').onclick=async()=> {
+  if (!checkDuplicateSongs()) return;
   await document.fonts.ready;
+  if (!checkDuplicateSongs()) return;
   draw();
   c.toBlob(b=> {
     if(b) {
