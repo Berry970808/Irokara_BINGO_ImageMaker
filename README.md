@@ -1,1 +1,2 @@
-# Irokara_BINGO_ImageMaker
+# Irokara_BINGMaker_Test
+テスト用環境
